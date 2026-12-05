@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yunus Emre Sözleri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;1,500&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  sakin, içten; bir divan sayfası gibi hava ve ince ayrıntı
+   IDEA   Anadolu'da elle yazılmış bir divan ile İznik çinisinin renkleri
+   PICTURE alacakaranlıkta Sakarya kıyısında odun taşıyan bir derviş, hilal, bozkır tepeleri
+   COLOUR gece mavisi gök, bozkır okru, çini kırmızısı vurgu, firuze destek
+   TYPE   Alegreya (dizeler, başlıklar) + Alegreya Sans (arayüz)
+   LAYOUT üstte gök bandında başlık ve öne çıkan dize, altında manzara; sonra sözler ızgarası, hayatı bandı, alt bilgi */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121821);--ink:light-dark(#1b1f2a,#ece7dc);--mute:light-dark(#5b6170,#a9a69e);--card:light-dark(#f6f4ef,#1a2230);--line:light-dark(#e3ded3,#2a3444);--red:light-dark(#b8321c,#ef7a5f);--tq:light-dark(#1d7d73,#5cc3b4);--sky:#12304f;--sky2:#244d72;--ochre:#d9a54a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--sky);color:#f3ead7;padding:10px max(5vw,16px);border-bottom:1px solid #ffffff1a}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
+nav b{font:700 21px/1 Alegreya,Georgia,serif;margin-inline-end:auto}
+nav a{text-decoration:none;font-weight:500;padding:8px 0;opacity:.85}
+nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.hero{background:linear-gradient(var(--sky),var(--sky2) 70%,#5b6f86);color:#f6eedd;display:grid}
+.hero .top{padding:clamp(28px,5vw,72px) max(5vw,16px) 0}
+.hero h1{font:800 clamp(46px,8vw,96px)/1.02 Alegreya,Georgia,serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.hero .yr{font-size:17px;opacity:.8;margin:8px 0 0}
+.feat{margin:26px 0 0;max-width:34em;font:500 italic clamp(20px,2.4vw,27px)/1.4 Alegreya,Georgia,serif;border-inline-start:3px solid var(--ochre);padding-inline-start:18px}
+.feat small{display:block;font:500 15px "Alegreya Sans",sans-serif;font-style:normal;opacity:.75;margin-top:8px}
+.hero .fig{position:relative;height:clamp(220px,32vw,380px);margin-top:-10px}
+.hero .fig svg{position:absolute;inset:0;width:100%;height:100%}
+h2{font:800 clamp(32px,4vw,46px)/1.05 Alegreya,Georgia,serif;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+.lede{color:var(--mute);margin:0 0 22px;max-width:62ch}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:24px}
+.chip{font:500 16px "Alegreya Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,.btn:focus-visible,#q:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+#q{font:16px "Alegreya Sans",sans-serif;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);flex:1 1 220px;max-width:340px;margin-inline-start:auto}
+.count{color:var(--mute);font-size:15px;margin:-10px 0 18px}
+.grid{columns:3 300px;column-gap:20px}
+.card{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px 22px 14px;margin:0 0 20px;position:relative}
+.card .tag{font-size:14px;font-weight:700;color:var(--tq)}
+.card p{font:500 20px/1.5 Alegreya,Georgia,serif;margin:8px 0 14px;white-space:pre-line}
+.card .row{display:flex;gap:6px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:8px}
+.btn{font:500 15px "Alegreya Sans",sans-serif;min-height:44px;padding:0 12px;border:0;border-radius:6px;background:none;color:var(--mute);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.btn[aria-pressed=true]{color:var(--red)}
+.btn svg{width:18px;height:18px}
+.today{outline:2px solid var(--red);outline-offset:-1px}
+.today::after{content:"Bugünün sözü";position:absolute;top:-11px;right:16px;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:2px 10px;border-radius:10px}
+.empty{color:var(--mute);font-size:18px;padding:30px 0}
+.life{background:var(--tq);color:#fff}
+.life .lede{color:#e6f5f2}
+.life .cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.life p{margin:0 0 14px;max-width:62ch}
+.tl{list-style:none;margin:0;padding:0;border-inline-start:2px solid #ffffff80}
+.tl li{position:relative;padding:0 0 18px 22px}
+.tl li::before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--ochre);border:2px solid #fff}
+.tl b{font:800 22px/1.2 Alegreya,Georgia,serif;display:block;white-space:nowrap}
+footer{background:var(--sky);color:#e8dfcc;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+footer p{margin:0;max-width:62ch}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:22px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+@keyframes walk{from{transform:translateX(0)}to{transform:translateX(-14px)}}
+.walker{animation:walk 6s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){.walker{animation:none}html{scroll-behavior:auto}}
+@media(max-width:760px){.life .cols{grid-template-columns:minmax(0,1fr)}#q{max-width:none;margin-inline-start:0}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Yunus Emre</b><a href="#sozler">Sözler</a><a href="#hayati">Hayatı</a></div></nav>
+
+<header class="hero">
+  <div class="top wrap" style="width:100%">
+    <h1>Yunus Emre</h1>
+    <p class="yr">Anadolu’nun ozanı · yaklaşık 1240 – 1320</p>
+    <blockquote class="feat" id="feat"></blockquote>
+  </div>
+  <div class="fig" aria-hidden="true">
+    <svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="river" x1="0" x2="1"><stop offset="0" stop-color="#7fa7c4"/><stop offset="1" stop-color="#c9d9e2"/></linearGradient>
+        <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d7f93"/><stop offset="1" stop-color="#53657a"/></linearGradient>
+        <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b98a45"/><stop offset="1" stop-color="#8f6630"/></linearGradient>
+        <linearGradient id="h3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0ad52"/><stop offset="1" stop-color="#b9842f"/></linearGradient>
+        <g id="star"><circle r="1.6" fill="#fff6dc"/></g>
+      </defs>
+      <g id="stars"></g>
+      <path d="M1010 70a38 38 0 1 0 30 62a30 30 0 1 1-30-62z" fill="#f4e2ae"/>
+      <path d="M0 230C150 170 260 200 380 175S620 130 760 170 1010 150 1200 185V380H0z" fill="url(#h1)"/>
+      <path d="M0 270C170 230 330 250 470 228S760 220 900 240 1100 220 1200 232V380H0z" fill="url(#h2)"/>
+      <path d="M-20 318C200 300 420 300 600 296S940 282 1220 300V340H-20z" fill="url(#river)" opacity=".9"/>
+      <path d="M-20 322C300 312 600 314 1220 306" stroke="#eef4f6" stroke-width="2" fill="none" opacity=".5"/>
+      <path d="M0 345C220 325 420 330 640 322S980 318 1200 330V380H0z" fill="url(#h3)"/>
+      <g transform="translate(250 330)">
+        <rect x="-4" y="-70" width="8" height="72" fill="#5b3b1e"/>
+        <circle cx="0" cy="-92" r="34" fill="#4f6b3a"/><circle cx="-22" cy="-74" r="22" fill="#5f7d45"/><circle cx="20" cy="-70" r="20" fill="#3f5a2f"/>
+      </g>
+      <g transform="translate(720 334)">
+        <g class="walker">
+          <ellipse cx="4" cy="2" rx="34" ry="5" fill="#000" opacity=".18"/>
+          <path d="M-14 0L-8-58Q2-66 12-58L18 0z" fill="#7a2a1f"/>
+          <path d="M2-58L12-58 18 0 8 0z" fill="#5c1d15"/>
+          <circle cx="2" cy="-68" r="9" fill="#e3b98a"/>
+          <path d="M-8-72Q2-92 12-72z" fill="#efe4cc"/>
+          <path d="M-7-77h18v6h-18z" fill="#d8c9a8"/>
+          <path d="M-2-54L-24-28" stroke="#e3b98a" stroke-width="5" stroke-linecap="round"/>
+          <path d="M-30-6L-20-62" stroke="#4a3018" stroke-width="3" stroke-linecap="round"/>
+          <g transform="rotate(-8 6 -58)">
+            <rect x="-20" y="-64" width="60" height="7" rx="3" fill="#8a5a2b"/>
+            <rect x="-16" y="-70" width="54" height="7" rx="3" fill="#a06b34"/>
+            <rect x="-22" y="-58" width="58" height="6" rx="3" fill="#74481f"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<main>
+<section class="band" id="sozler">
+  <div class="wrap">
+    <h2>Sözleri</h2>
+    <p class="lede">Divan’ından seçilmiş dizeler, bugünkü yazımla. Konuya göre süzün, bir kelime arayın; sevdiklerinizi bu tarayıcıda saklayın.</p>
+    <div class="tools" role="toolbar" aria-label="Süz">
+      <div id="chips" style="display:contents"></div>
+      <label for="q" style="position:absolute;left:-9999px">Sözlerde ara</label>
+      <input id="q" type="search" placeholder="Sözlerde ara: gönül, söz, ilim…" autocomplete="off">
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band life" id="hayati">
+  <div class="wrap cols">
+    <div>
+      <h2>Hayatı</h2>
+      <p class="lede">Türkçeyi şiirin ve tasavvufun dili yapan ilk büyük seslerden.</p>
+      <p>Yunus Emre, 13. yüzyılın ortalarında Anadolu’da doğdu; hayatına dair kesin bilgiler azdır, çoğu menkıbelerle bize ulaşmıştır. Rivayete göre Tapduk Emre’nin dergâhına bağlandı ve yıllarca dergâha odun taşıdı; taşıdığı odunların hep düz olduğu, “Bu kapıya eğri odun yakışmaz” dediği anlatılır.</p>
+      <p>Şiirlerini halkın konuştuğu sade Türkçe ile, çoğunlukla hece ölçüsüyle yazdı. Sevgiyi, insanın kendini bilmesini, gönül kırmamayı ve ölümlülüğü anlattı. Divan’ı ve öğüt kitabı Risâletü’n-Nushiyye günümüze ulaştı; ilahileri yüzyıllardır okunur.</p>
+      <p>Mezarı olduğu söylenen pek çok yer vardır; bu da Anadolu’nun her yanında onu kendinden saydığının işaretidir.</p>
+    </div>
+    <ol class="tl">
+      <li><b>~1240</b>Anadolu’da doğduğu düşünülür.</li>
+      <li><b>Gençliği</b>Tapduk Emre’nin dergâhına bağlanır.</li>
+      <li><b>1307–08</b>Risâletü’n-Nushiyye’yi yazar.</li>
+      <li><b>~1320</b>Vefat eder; Divan’ı dilden dile yayılır.</li>
+      <li><b>1991</b>UNESCO, doğumunun 750. yılını anma yılı ilan eder.</li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Dizeler Yunus Emre Divanı’ndan sadeleştirilmiş yazımla alınmıştır. Ona sonradan atfedilen ama Divan’da bulunmayan sözler eklenmemiştir.</p>
+    <p>“Dünya kimseye kalmaz.”</p>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const Q=[
+{t:"Aşk",s:"Ben yürürüm yane yane\nAşk boyadı beni kane\nNe âkılem ne divane\nGel gör beni aşk neyledi"},
+{t:"Aşk",s:"Aşkın aldı benden beni\nBana seni gerek seni\nBen yanarım dün ü günü\nBana seni gerek seni"},
+{t:"Aşk",s:"Severim ben seni candan içeri\nYolum vardır bu erkândan içeri"},
+{t:"Gönül",s:"Ben gelmedim dava için\nBenim işim sevi için\nDostun evi gönüllerdir\nGönüller yapmaya geldim"},
+{t:"Gönül",s:"Bir kez gönül yıktın ise\nBu kıldığın namaz değil\nYetmiş iki millet dahi\nElin yüzün yumaz değil"},
+{t:"Gönül",s:"Gönül Çalab’ın tahtı\nGönle Çalab baktı\nİki cihan bedbahtı\nKim gönül yıkar ise"},
+{t:"Gönül",s:"Yunus Emre der hoca\nGerekse var bin hacca\nHepisinden iyice\nBir gönüle girmektir"},
+{t:"Söz",s:"Söz ola kese savaşı, söz ola kestire başı\nSöz ola ağulu aşı bal ile yağ ede bir söz"},
+{t:"Söz",s:"Kişi bile söz demini, demeye sözün kemini\nBu cihan cehennemini sekiz uçmağ ede bir söz"},
+{t:"İlim",s:"İlim ilim bilmektir\nİlim kendin bilmektir\nSen kendini bilmezsen\nYa nice okumaktır"},
+{t:"İlim",s:"Beni bende demen bende değilim\nBir ben vardır bende benden içeri"},
+{t:"Dünya",s:"Gelin tanış olalım\nİşi kolay kılalım\nSevelim sevilelim\nDünya kimseye kalmaz"},
+{t:"Dünya",s:"Dövene elsiz gerek, sövene dilsiz gerek\nDerviş gönülsüz gerek, sen derviş olamazsın"},
+{t:"Dünya",s:"Hak bir gönül verdi bana\nHa demeden hayran olur\nBir dem gelir şâd olur\nBir dem gelir giryan olur"},
+{t:"Dünya",s:"Ete kemiğe büründüm\nYunus diye göründüm"},
+{t:"Doğa",s:"Sordum sarı çiçeğe\nAnnen baban var mıdır\nÇiçek eydür derviş baba\nAnnem babam topraktır"},
+{t:"Doğa",s:"Dağlar ile taşlar ile\nÇağırayım Mevlam seni\nSeherlerde kuşlar ile\nÇağırayım Mevlam seni"},
+{t:"Doğa",s:"Şol cennetin ırmakları\nAkar Allah deyu deyu\nÇıkmış İslam bülbülleri\nÖter Allah deyu deyu"}
+];
+const T=["Tümü","Aşk","Gönül","Söz","İlim","Dünya","Doğa","Sakladıklarım"];
+const $=id=>document.getElementById(id);
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let fav=[];try{fav=JSON.parse(localStorage.getItem("ye-fav")||"[]")}catch(e){}
+let cur="Tümü";try{cur=localStorage.getItem("ye-t")||"Tümü"}catch(e){}
+if(!T.includes(cur))cur="Tümü";
+const d=new Date();const day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
+const today=day%Q.length;
+const f=Q[today];
+$("feat").innerHTML=esc(f.s).replace(/\n/g,"<br>")+"<small>Bugünün sözü · "+esc(f.t)+"</small>";
+const heart='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>';
+const copy='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></svg>';
+const norm=s=>s.toLocaleLowerCase("tr").normalize("NFD").replace(/[̀-ͯ]/g,"");
+function chips(){$("chips").innerHTML=T.map(t=>`<button class="chip" data-t="${esc(t)}" aria-pressed="${t===cur}">${esc(t)}</button>`).join("")}
+function render(){
+  const q=norm($("q").value.trim());
+  const list=Q.map((x,i)=>({...x,i})).filter(x=>(cur==="Tümü"||(cur==="Sakladıklarım"?fav.includes(x.i):x.t===cur))&&(!q||norm(x.s).includes(q)));
+  $("count").textContent=list.length+" söz gösteriliyor";
+  $("grid").innerHTML=list.length?list.map(x=>{const on=fav.includes(x.i);return `<article class="card${x.i===today?" today":""}"><span class="tag">${esc(x.t)}</span><p>${esc(x.s)}</p><div class="row"><button class="btn" data-c="${x.i}">${copy}Kopyala</button><button class="btn" data-f="${x.i}" aria-pressed="${on}">${heart}${on?"Saklandı":"Sakla"}</button></div></article>`}).join(""):`<p class="empty">${cur==="Sakladıklarım"&&!q?"Henüz saklanmış söz yok. Bir sözün altındaki “Sakla”ya dokunun.":"Bu aramaya uyan söz bulunamadı."}</p>`;
+}
+let tm;function toast(m){const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(tm);tm=setTimeout(()=>e.classList.remove("on"),1600)}
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cur=b.dataset.t;try{localStorage.setItem("ye-t",cur)}catch(_){}chips();render()});
+$("q").addEventListener("input",render);
+$("grid").addEventListener("click",async e=>{
+  const c=e.target.closest("[data-c]"),h=e.target.closest("[data-f]");
+  if(c){const x=Q[+c.dataset.c];try{await navigator.clipboard.writeText(x.s+"\n— Yunus Emre");toast("Kopyalandı")}catch(_){toast("Kopyalanamadı")}}
+  if(h){const i=+h.dataset.f;fav=fav.includes(i)?fav.filter(v=>v!==i):[...fav,i];try{localStorage.setItem("ye-fav",JSON.stringify(fav))}catch(_){}render()}
+});
+let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+$("stars").innerHTML=Array.from({length:70},()=>`<use href="#star" x="${(rnd()*1200).toFixed(0)}" y="${(rnd()*170).toFixed(0)}" opacity="${(.3+rnd()*.7).toFixed(2)}"/>`).join("");
+chips();render();
+}
+</script>
+</body>
+</html>
