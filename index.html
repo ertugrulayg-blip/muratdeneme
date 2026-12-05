@@ -56,6 +56,17 @@ h2{font:800 clamp(32px,4vw,46px)/1.05 Alegreya,Georgia,serif;letter-spacing:-.02
 .today{outline:2px solid var(--red);outline-offset:-1px}
 .today::after{content:"Bugünün sözü";position:absolute;top:-11px;right:16px;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:2px 10px;border-radius:10px}
 .empty{color:var(--mute);font-size:18px;padding:30px 0}
+.ilahi{background:var(--card);border-block:1px solid var(--line)}
+.il-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:20px}
+.il{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:20px 22px}
+.il h3{font:800 26px/1.15 Alegreya,Georgia,serif;margin:0 0 12px;text-wrap:balance}
+.il audio{width:100%;height:44px;margin-bottom:6px}
+.il details{border-top:1px solid var(--line);margin-top:8px}
+.il summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500;color:var(--tq)}
+.il summary:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+.il .v{font:500 18px/1.55 Alegreya,Georgia,serif;margin:0 0 14px;white-space:pre-line}
+.il .v:last-child{margin-bottom:6px}
+.note{color:var(--mute);font-size:15px;margin:18px 0 0;max-width:70ch}
 .life{background:var(--tq);color:#fff}
 .life .lede{color:#e6f5f2}
 .life .cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
@@ -76,7 +87,7 @@ footer p{margin:0;max-width:62ch}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Yunus Emre</b><a href="#sozler">Sözler</a><a href="#hayati">Hayatı</a></div></nav>
+<nav><div class="wrap"><b>Yunus Emre</b><a href="#sozler">Sözler</a><a href="#ilahiler">İlahiler</a><a href="#hayati">Hayatı</a></div></nav>
 
 <header class="hero">
   <div class="top wrap" style="width:100%">
@@ -137,6 +148,15 @@ footer p{margin:0;max-width:62ch}
     </div>
     <p class="count" id="count" aria-live="polite"></p>
     <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band ilahi" id="ilahiler">
+  <div class="wrap">
+    <h2>İlahiler</h2>
+    <p class="lede">Sözleri Yunus Emre’ye ait, yüzyıllardır okunan dört ilahi. Her birini sesli dinleyebilir, sözlerini açıp birlikte takip edebilirsiniz.</p>
+    <div class="il-list" id="ilist"></div>
+    <p class="note">Seslendirmeler ezgili icra değil, yapay zekâ ile üretilmiş sözlü okumalardır. Sözler yaygın yayımlanmış metinlerden, sadeleştirilmiş yazımla alındı; bazı ilahilerde yalnızca bilinen kıtalar yer alıyor.</p>
   </div>
 </section>
 
@@ -220,6 +240,14 @@ $("grid").addEventListener("click",async e=>{
 });
 let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
 $("stars").innerHTML=Array.from({length:70},()=>`<use href="#star" x="${(rnd()*1200).toFixed(0)}" y="${(rnd()*170).toFixed(0)}" opacity="${(.3+rnd()*.7).toFixed(2)}"/>`).join("");
+const IL=[
+{n:"Gel Gör Beni Aşk Neyledi",f:"audio/gel-gor-beni.mp3",k:["Ben yürürüm yane yane\nAşk boyadı beni kane\nNe âkılem ne divane\nGel gör beni aşk neyledi","Gâh eserim yeller gibi\nGâh tozarım yollar gibi\nGâh akarım seller gibi\nGel gör beni aşk neyledi","Akar sulayın çağlarım\nDertli ciğerim dağlarım\nŞeyhim anuban ağlarım\nGel gör beni aşk neyledi","Ya elim al kaldır beni\nYa vaslına erdir beni\nÇok ağlattın güldür beni\nGel gör beni aşk neyledi","Miskin Yunus biçareyim\nBaştan ayağa yarayım\nDost elinden avareyim\nGel gör beni aşk neyledi"]},
+{n:"Dağlar ile Taşlar ile",f:"audio/daglar-ile.mp3",k:["Dağlar ile taşlar ile\nÇağırayım Mevlam seni\nSeherlerde kuşlar ile\nÇağırayım Mevlam seni","Sular dibinde mahi ile\nSahralarda ahu ile\nAbdal olup Hu ile\nÇağırayım Mevlam seni","Gök yüzünde İsa ile\nTur dağında Musa ile\nElindeki asa ile\nÇağırayım Mevlam seni","Derdi öküş Eyyub ile\nGözü yaşlı Yakub ile\nOl Muhammed mahbub ile\nÇağırayım Mevlam seni","Bilmişim dünya halini\nTerk ettim kıyl ü kalini\nBaş açık ayak yalını\nÇağırayım Mevlam seni","Yunus okur dilde dilde\nKumru olup yolda yolda\nBülbül olup gülde gülde\nÇağırayım Mevlam seni"]},
+{n:"Aşkın Aldı Benden Beni",f:"audio/askin-aldi.mp3",k:["Aşkın aldı benden beni\nBana seni gerek seni\nBen yanarım dün ü günü\nBana seni gerek seni","Ne varlığa sevinirim\nNe yokluğa yerinirim\nAşkın ile avunurum\nBana seni gerek seni","Aşkın âşıklar öldürür\nAşk denizine daldırır\nTecelli ile doldurur\nBana seni gerek seni","Eğer beni öldüreler\nKülüm göğe savuralar\nToprağım anda çağıra\nBana seni gerek seni","Yunus’durur benim adım\nGün geçtikçe artar odum\nİki cihanda maksudum\nBana seni gerek seni"]},
+{n:"Şol Cennetin Irmakları",f:"audio/sol-cennetin.mp3",k:["Şol cennetin ırmakları\nAkar Allah deyu deyu\nÇıkmış İslam bülbülleri\nÖter Allah deyu deyu","Salınır Tuba dalları\nKur’an okur hem dilleri\nCennet bağının gülleri\nKokar Allah deyu deyu","Altındandır kerpiçleri\nGümüştendir hem taşları\nYaratılmış ağaçları\nBiter Allah deyu deyu","Hakk’a âşık olan kişi\nAkar gözlerinin yaşı\nPür nur olur içi dışı\nSöyler Allah deyu deyu"]}
+];
+$("ilist").innerHTML=IL.map(x=>`<article class="il"><h3>${esc(x.n)}</h3><audio controls preload="none" src="${esc(x.f)}"></audio><details><summary>Sözleri göster</summary>${x.k.map(v=>`<p class="v">${esc(v)}</p>`).join("")}</details></article>`).join("");
+document.addEventListener("play",e=>{for(const a of document.querySelectorAll("audio"))if(a!==e.target)a.pause()},true);
 chips();render();
 }
 </script>
